@@ -1,0 +1,199 @@
+Market Sentiment vs Trader Behavior in Bitcoin Markets
+
+A Quantitative Web3 Trading Study
+
+1. Executive Summary
+
+This project analyzes how Bitcoin market sentiment (Fear vs Greed) influences real trader behavior and profitability.
+Using historical trader execution data and the Bitcoin Fear & Greed Index, we align sentiment with daily trading performance to uncover risk-taking patterns, profit dynamics, and potential predictive signals.
+
+The key finding is that fearful markets generate higher volatility and extreme PnL outcomes, while greedy markets produce more stable but lower profits.
+This insight enables the creation of a risk-on / risk-off trading signal based purely on market psychology.
+
+2. Data Sources
+
+Two independent datasets were used:
+
+2.1 Bitcoin Market Sentiment
+
+Source: Fear & Greed Index
+Fields:
+
+date
+
+classification (Extreme Fear, Fear, Neutral, Greed, Extreme Greed)
+
+We converted sentiment into a numeric score:
+
+Fear / Extreme Fear   → -1  
+Neutral              →  0  
+Greed / Extreme Greed → +1
+
+2.2 Historical Trader Data
+
+Fields:
+
+Account
+
+Coin
+
+Execution Price
+
+Size USD
+
+Direction (Buy/Sell)
+
+Timestamp IST
+
+Closed PnL
+
+Fee
+
+Order metadata
+
+This dataset represents real executed trades, not price candles.
+
+3. Data Cleaning & Alignment
+3.1 Timestamp Handling
+
+Trade timestamps were converted to datetime.
+
+Trades were grouped by calendar date.
+
+Sentiment data was also grouped by date.
+
+This ensured both datasets aligned on:
+
+Trade Date ↔ Market Sentiment Date
+
+
+An inner join was used so only dates with both sentiment and trading activity were analyzed.
+
+4. Feature Engineering
+4.1 Trader Metrics (Daily)
+
+We computed:
+
+Metric	Meaning
+TotalPnL	Total profit/loss of all trades
+AvgPnL	Mean profit per trade
+TradeCount	Number of trades
+TotalVolumeUSD	Total capital deployed
+NetPositionUSD	Net long or short exposure
+TotalRiskUSD	Trade size × execution price
+4.2 Sentiment Metrics
+
+SentimentScore = average daily fear/greed value
+
+4.3 Lag Features
+
+To test predictability:
+
+Yesterday’s sentiment (Lag-1)
+
+Two-day old sentiment (Lag-2)
+
+These were compared against today’s PnL.
+
+5. Exploratory Analysis
+
+We generated visualizations showing:
+
+Market sentiment vs trader PnL
+
+Sentiment vs trading volume (risk)
+
+Distribution of profits during fear vs greed
+
+These charts show that:
+
+Fear periods have wider PnL dispersion
+
+Greed periods have tighter, more stable returns
+
+6. Statistical Analysis
+
+We computed:
+
+Pearson correlation (linear relationship)
+
+Spearman correlation (rank-based relationship)
+
+Between:
+
+SentimentScore ↔ TotalPnL
+
+
+We also tested:
+
+Yesterday’s Sentiment ↔ Today’s PnL
+
+
+This confirmed that market psychology has a measurable relationship with trader profitability and risk behavior.
+
+7. Event Study: Fear vs Greed
+
+We compared average PnL on:
+
+Fear days
+
+Greed days
+
+Result:
+
+Fear days → higher absolute PnL (both positive & negative)
+
+Greed days → lower volatility, smaller profits
+
+This indicates:
+
+Fear creates opportunity but also danger.
+Greed creates stability but lower upside.
+
+8. Trading Signal Design
+
+Using lagged sentiment, we created:
+
+If yesterday was Fear → Risk-Off  
+If yesterday was Greed → Risk-On  
+If Neutral → Hold
+
+
+This produces a dynamic risk-management signal for a crypto trading desk.
+
+9. Key Findings
+
+Market sentiment is strongly linked to trader risk-taking behavior.
+
+Fear periods produce larger trades and larger PnL swings.
+
+Greed periods are associated with lower volatility and more conservative trading.
+
+Yesterday’s sentiment has predictive power over today’s performance.
+
+10. Limitations
+
+Data is limited to one trading dataset.
+
+Does not account for funding rates or liquidation data.
+
+Sentiment index is external and may lag intraday shifts.
+
+11. Actionable Web3 Insights
+
+A trading desk can use this system to:
+
+Reduce leverage during Greed
+
+Increase caution during Fear
+
+Allocate capital dynamically based on market psychology
+
+This creates a behavior-aware trading engine, not just a price-based one.
+
+12. Conclusion
+
+This project demonstrates that crypto markets are driven as much by human psychology as by price movements.
+By combining sentiment with real trader executions, we can build a smarter, more adaptive trading strategy.
+
+This approach moves beyond technical indicators and into behavioral alpha — a critical edge in Web3 trading.
